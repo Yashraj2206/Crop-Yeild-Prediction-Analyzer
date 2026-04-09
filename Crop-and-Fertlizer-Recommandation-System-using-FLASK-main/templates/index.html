@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop & Fertilizer Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Crop & Fertilizer Recommendation System 🌿</h1>
+        
+        <form action="/" method="post">
+            <div class="form-group">
+                <label for="N">Nitrogen (N) (enter values between 0 and 100) :</label>
+                <input type="number" id="N" name="N" placeholder="e.g., 90" step="any" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="P">Phosphorus (P) (enter values between 0 and 100) :</label>
+                <input type="number" id="P" name="P" placeholder="e.g., 42" step="any" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="K">Potassium (K) (enter values between 0 and 100) :</label>
+                <input type="number" id="K" name="K" placeholder="e.g., 43" step="any" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="temperature">Temperature (°C) (enter values between 0 and 100) :</label>
+                <input type="number" id="temperature" name="temperature" placeholder="e.g., 20.8" step="any" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="humidity">Humidity (%) (enter values between 0 and 100) :</label>
+                <input type="number" id="humidity" name="humidity" placeholder="e.g., 82" step="any" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="ph">PH Value (enter values between 0 and 14) :</label>
+                <input type="number" id="ph" name="ph" placeholder="e.g., 6.5" step="any" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="rainfall">Rainfall (mm) (enter values between 0 and 100) :</label>
+                <input type="number" id="rainfall" name="rainfall" placeholder="e.g., 202.9" step="any" required>
+            </div>
+
+            <button type="submit">Get Recommendation</button>
+
+            {% if crop_prediction and fertilizer_prediction %}
+            <div class="result">
+                <p>Recommended Crop: <strong>{{ crop_prediction }}</strong></p>
+                <p>Recommended Fertilizer: <strong>{{ fertilizer_prediction }}</strong></p>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="error">
+                <p>Error: {{ error }}</p>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+</body>
+</html>
